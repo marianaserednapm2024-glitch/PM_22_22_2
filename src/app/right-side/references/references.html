@@ -1,0 +1,24 @@
+<div class="photo">
+  <img src="img.png" alt="Profile">
+</div>
+
+<section class="references">
+  <div class="section-title" (click)="toggleReferences()">
+    <h2>
+      <i class="fa-solid fa-users"></i>
+      <strong>REFERENCES</strong>
+      <i class="arrow fa-solid fa-chevron-right" [class.rotated]="isReferencesOpen"></i>
+    </h2>
+  </div>
+
+  <div class="section-content" [class.show]="isReferencesOpen">
+    @for (ref of references; track ref.name) {
+      <div class="ref">
+        <h4>{{ ref.name }}</h4>
+        <p class="address">{{ ref.address }}</p>
+        <p>Tel: {{ ref.tel }}</p>
+        <p>Email: {{ ref.email }}</p>
+      </div>
+    }
+  </div>
+</section>

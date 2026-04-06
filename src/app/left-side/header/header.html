@@ -1,0 +1,47 @@
+@if (profile) {
+  <header>
+    <h1><span>{{ profile.firstName }}</span> {{ profile.lastName }}</h1>
+    <div class="name-line">
+      <h2>GRAPHIC & WEB DESIGNER</h2>
+      <div class="line"></div>
+    </div>
+  </header>
+
+  <div class="info">
+    <div class="info-box full">
+      <i class="fa-solid fa-location-dot"></i>
+      <p><strong>{{ profile.address }}</strong></p>
+    </div>
+
+    <div class="info-row">
+      <div class="info-box half">
+        <i class="fa-solid fa-phone"></i>
+        <p><strong>{{ profile.phone }}</strong></p>
+      </div>
+      <div class="info-box half">
+        <i class="fa-solid fa-globe"></i>
+        <p><em>{{ profile.website }}</em></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="about">
+    <div class="section-title" (click)="toggleAbout()">
+      <h2>
+        <i class="fa-solid fa-user"></i>
+        <strong>ABOUT ME</strong>
+        <i class="arrow fa-solid fa-chevron-right" [class.rotated]="isAboutOpen"></i>
+      </h2>
+    </div>
+
+    @if (isAboutOpen) {
+      <div class="section-content show">
+        <p>
+          Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+          <strong><em>Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</em></strong>
+          When an unknown printer took a galley of type and scrambled it to make a type specimen book.
+        </p>
+      </div>
+    }
+  </section>
+}

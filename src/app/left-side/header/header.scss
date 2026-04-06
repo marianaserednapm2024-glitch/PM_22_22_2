@@ -1,0 +1,167 @@
+@use "../../../styles/variables" as *;
+
+@mixin box-style($bg, $pad-x, $pad-y) {
+  background: $bg;
+  padding: $pad-y $pad-x;
+  border-radius: 5px;
+}
+
+@mixin flex-center($justify: center) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+}
+
+header {
+  font-family: $font-family;
+
+  h1 {
+    font-size: $base-font * 3.9;
+    margin: 0;
+    letter-spacing: 1px;
+    font-weight: 400;
+
+    span {
+      font-weight: 900;
+    }
+  }
+
+  h2 {
+    font-size: $base-font + 5px;
+    color: $text-color;
+    letter-spacing: 3px;
+    padding-bottom: 5px;
+    margin-top: 5px;
+    text-transform: uppercase;
+    font-weight: 350;
+  }
+}
+
+.name-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .line {
+    flex: 1;
+    height: 2px;
+    background: #000;
+    margin-top: 5px;
+  }
+}
+
+.info {
+  margin-top: $base-gap;
+  display: flex;
+  flex-direction: column;
+  gap: $base-gap + 5px;
+
+  .info-row {
+    display: flex;
+    gap: $base-gap;
+  }
+
+  .info-box {
+    @include box-style($bg-light, 15px, 12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.full {
+      width: 100%;
+    }
+
+    &.half {
+      flex: 1;
+    }
+
+    i {
+      color: $main-color;
+      margin-right: 8px;
+      font-size: $base-font;
+    }
+
+    p {
+      margin: 0;
+      font-size: $base-font;
+      line-height: 1.4;
+    }
+  }
+}
+
+.about {
+  margin-top: 30px;
+
+  .section-title {
+    font-family: $font;
+    margin: $base-padding * 2.5 0;
+
+    h2 {
+      @include flex-center(flex-start);
+      font-size: $base-size + 10px;
+      font-weight: 500;
+      color: $text-color;
+      border-bottom: 2px solid #000;
+      position: relative;
+      cursor: pointer;
+
+      strong {
+        padding-left: 10px;
+        margin-right: 8px;
+        color: #000;
+      }
+
+      i.arrow {
+        padding-left: 5px;
+        margin-right: 10px;
+        font-size: 15px;
+        transition: transform 0.3s ease;
+
+        &.rotated {
+          transform: rotate(90deg);
+        }
+      }
+
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 40px;
+        height: 4px;
+        background-color: $main-color;
+      }
+    }
+  }
+
+  .section-content p {
+    margin: 0;
+    padding-top: 10px;
+    line-height: 1.6;
+    text-align: justify;
+  }
+}
+
+// ---------------- АДАПТИВНІСТЬ ----------------
+
+@media (max-width: 768px) {
+  header h1 {
+    font-size: $base-font * 2.5;
+  }
+
+  .info .info-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .info .info-box.half {
+    width: 100%;
+  }
+
+  .name-line {
+    flex-wrap: wrap;
+    .line {
+      display: none;
+    }
+  }
+}

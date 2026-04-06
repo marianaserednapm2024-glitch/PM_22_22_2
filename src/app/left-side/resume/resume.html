@@ -1,0 +1,54 @@
+<section class="mb-4">
+  <div class="section-title" (click)="toggleSection('education')" style="cursor: pointer;">
+    <h2 class="d-flex align-items-center">
+      <i class="fa-solid fa-graduation-cap me-2"></i>
+      <strong>EDUCATION</strong>
+      <i class="arrow fa-solid fa-chevron-right ms-auto" [class.rotated]="openedSections['education']"></i>
+    </h2>
+  </div>
+
+  @if (openedSections['education']) {
+    <div class="section-content show mt-3">
+      @for (item of education; track item.institution) {
+        <div class="row mb-4">
+          <div class="col-4 border-end">
+            <div class="text-1"><em><strong>{{ item.institution }}</strong></em></div>
+            <div class="text-2 text-danger small"><strong>{{ item.period }}</strong></div>
+          </div>
+          <div class="col-8">
+            <div class="text-3 fw-bold text-uppercase">{{ item.degree }}</div>
+            <div class="text-4 text-muted small text-justify">{{ item.description }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<section class="mb-4">
+  <div class="section-title" (click)="toggleSection('experience')" style="cursor: pointer;">
+    <h2 class="d-flex align-items-center">
+      <i class="fa-solid fa-briefcase me-2"></i>
+      <strong>JOB EXPERIENCE</strong>
+      <i class="arrow fa-solid fa-chevron-right ms-auto" [class.rotated]="openedSections['experience']"></i>
+    </h2>
+  </div>
+
+  @if (openedSections['experience']) {
+    <div class="section-content show mt-3">
+      @for (job of experience; track job.company + job.position) {
+        <div class="row mb-4">
+          <div class="col-4 border-end">
+            <div class="text-1"><em><strong>{{ job.company }}</strong></em></div>
+            <div class="text-5 text-muted small"><em>{{ job.location }}</em></div>
+            <div class="text-2 text-danger small"><strong>{{ job.period }}</strong></div>
+          </div>
+          <div class="col-8">
+            <div class="text-3 fw-bold text-uppercase">{{ job.position }}</div>
+            <div class="text-4 text-muted small text-justify">{{ job.description }}</div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

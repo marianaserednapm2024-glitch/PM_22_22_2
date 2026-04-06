@@ -1,0 +1,127 @@
+@use "../../../styles/variables" as *;
+
+@mixin flex-center($justify: center) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+}
+
+.photo {
+  @include flex-center(left);
+  margin-bottom: $base-padding * 2;
+
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+}
+
+.section-title {
+  font-family: $font;
+  margin: $base-padding * 2.5 0;
+
+  h2 {
+    @include flex-center(flex-start);
+    font-size: $base-size + 10px;
+    font-weight: 500;
+    color: $text-color;
+    border-bottom: 2px solid #000;
+    position: relative;
+    cursor: pointer;
+
+    strong {
+      padding-left: 10px;
+      margin-right: 8px;
+      color: #000;
+    }
+
+    i.arrow {
+      padding-left: 5px;
+      margin-right: 10px;
+      font-size: 15px;
+      transition: transform 0.3s ease;
+
+      &.rotated {
+        transform: rotate(90deg);
+      }
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40px;
+      height: 4px;
+      background-color: $main-color;
+    }
+  }
+}
+
+.section-content {
+  display: none;
+  margin-top: 10px;
+
+  &.show {
+    display: block;
+  }
+}
+
+.references {
+  .ref {
+    margin-bottom: $base-padding;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  h4 {
+    margin-top: $base-padding + 5px;
+    font-size: $base-size + 2px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: $text-color;
+    margin-bottom: 5px;
+  }
+
+  .address {
+    color: $accent-color;
+    font-style: italic;
+    font-weight: bold;
+    margin: 3px 0;
+    font-size: $base-size;
+  }
+
+  p {
+    margin: 2px 0;
+    font-size: $base-size;
+    color: $text-color;
+  }
+}
+
+@media (max-width: 600px) {
+  .photo {
+    justify-content: center;
+    img {
+      max-width: 250px;
+    }
+  }
+
+  .section-title h2 {
+    font-size: $base-size + 4px;
+    justify-content: center;
+
+    &::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  .references {
+    h4, p {
+      text-align: center;
+    }
+  }
+}

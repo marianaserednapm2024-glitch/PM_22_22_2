@@ -1,0 +1,167 @@
+// 1. ПЕРЕМІННІ ТА МІКСИНИ
+$main-color: red;
+$text-color: #222;
+$light-gray: #f0f0f0;
+$font: 'Arial', sans-serif;
+$base-padding: 15px;
+$base-size: 14px;
+
+@mixin flex-center($justify: center) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+}
+
+.text-base {
+  font-size: $base-size;
+  color: $text-color;
+}
+
+
+.section-title {
+  font-family: $font;
+  margin: $base-padding * 2.5 0;
+
+  h2 {
+    @include flex-center(flex-start);
+    font-size: $base-size + 10px;
+    font-weight: 500;
+    color: $text-color;
+    border-bottom: 2px solid #000;
+    position: relative;
+
+    strong {
+      padding-left: 10px;
+      margin-right: 8px;
+      color: #000;
+    }
+
+    i:not(.arrow) {
+      padding-left: 5px;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 40px;
+      height: 4px;
+      background-color: $main-color;
+    }
+  }
+}
+
+.skills, .hobbies {
+  max-width: 400px;
+  margin: 30px auto;
+}
+
+.skill {
+  @include flex-center();
+  gap: $base-padding * 2.6;
+  margin-bottom: $base-padding;
+
+  label {
+    @extend .text-base;
+    width: 175px;
+    font-weight: 700;
+    font-size: $base-size - 1px;
+  }
+}
+
+.slider {
+  -webkit-appearance: none;
+  width: 60%;
+  height: 5px;
+  border-radius: 0;
+  outline: none;
+  pointer-events: none;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    background: $main-color;
+    border: none;
+  }
+}
+
+.progress-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+
+  svg {
+    transform: rotate(-90deg);
+    width: 120px;
+    height: 120px;
+  }
+
+  .bg {
+    fill: $light-gray;
+  }
+
+  .progress {
+    fill: none;
+    stroke: $main-color;
+    stroke-width: 5;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease;
+  }
+
+  .circle-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-weight: bold;
+
+    .percent {
+      font-size: 1.4rem;
+    }
+
+    .lang {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+.pad, .pad-2, .pad-3 {
+  padding-top: 8px;
+}
+
+@media (max-width: 992px) {
+  .skill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $base-padding;
+    label { width: auto; }
+  }
+  .slider { width: 100%; }
+}
+
+@media (max-width: 600px) {
+  .section-title h2 {
+    font-size: $base-size + 4px;
+    justify-content: center;
+    &::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+  .skill {
+    align-items: center;
+  }
+  .progress-circle {
+    width: 90px;
+    height: 90px;
+    svg { width: 90px; height: 90px; }
+    .circle-content {
+      .percent { font-size: 1rem; }
+      .lang { font-size: 0.8rem; }
+    }
+  }
+}

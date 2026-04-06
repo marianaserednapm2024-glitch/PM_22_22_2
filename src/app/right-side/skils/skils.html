@@ -1,0 +1,58 @@
+<section class="skills">
+  <div class="section-title">
+    <h2><i class="fa-solid fa-chart-pie"></i><strong>SKILLS</strong></h2>
+  </div>
+  <div class="pad">
+    @for (skill of skills; track skill.name) {
+      <div class="skill">
+        <label>{{ skill.name }}</label>
+        <input type="range" class="slider"
+               [value]="skill.value"
+               disabled
+               [ngStyle]="getSliderStyle(skill.value)">
+      </div>
+    }
+  </div>
+</section>
+
+<section class="pad-2">
+  <div class="section-title">
+    <h2><i class="fa-solid fa-earth"></i><strong>LANGUAGES</strong></h2>
+  </div>
+  <div class="row justify-content-center text-center align-items-center pad-3">
+    @for (lang of languages; track lang.name) {
+      <div class="col-4">
+        <div class="progress-circle">
+          <svg width="120" height="120">
+            <circle class="bg" cx="60" cy="60" r="52"></circle>
+            <circle class="progress" cx="60" cy="60" r="52"
+                    [style.strokeDashoffset]="getCircleOffset(lang.value)"
+                    style="stroke-dasharray: 326.7; stroke: #d32f2f; fill: none; stroke-width: 8; stroke-linecap: round;">
+            </circle>
+          </svg>
+          <div class="circle-content">
+            <div class="percent">{{ lang.value }}%</div>
+            <div class="lang">{{ lang.name }}</div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="hobbies">
+  <div class="section-title">
+    <h2><i class="fa-solid fa-flag"></i><strong>HOBBIES</strong></h2>
+  </div>
+  <div class="pad">
+    @for (hobby of hobbies; track hobby.name) {
+      <div class="skill">
+        <label>{{ hobby.name }}</label>
+        <input type="range" class="slider"
+               [value]="hobby.value"
+               disabled
+               [ngStyle]="getSliderStyle(hobby.value)">
+      </div>
+    }
+  </div>
+</section>
