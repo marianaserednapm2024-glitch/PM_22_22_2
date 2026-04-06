@@ -50,6 +50,111 @@ header {
   }
 }
 
+// ---------------- КНОПКА РЕДАГУВАТИ ----------------
+
+.edit-btn {
+  margin-top: 10px;
+  background: none;
+  border: 1px solid $main-color;
+  color: $main-color;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-size: $base-font - 2px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: $main-color;
+    color: #fff;
+  }
+}
+
+// ---------------- ФОРМА РЕДАГУВАННЯ ----------------
+
+.edit-form {
+  margin-top: 10px;
+
+  .form-row {
+    display: flex;
+    gap: $base-gap;
+    margin-bottom: $base-gap;
+  }
+
+  .form-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: $font-family;
+    font-size: $base-font;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: $main-color;
+    }
+  }
+
+  .form-actions {
+    @include flex-center(flex-start);
+    gap: $base-gap;
+    margin-top: 8px;
+  }
+
+  .btn-save {
+    @include box-style($main-color, 16px, 8px);
+    color: #fff;
+    border: none;
+    font-size: $base-font;
+    cursor: pointer;
+    transition: opacity 0.2s;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-cancel {
+    @include box-style($bg-light, 16px, 8px);
+    color: $text-color;
+    border: 1px solid #ccc;
+    font-size: $base-font;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #e0e0e0;
+    }
+  }
+}
+
+// ---------------- СТАТУС ----------------
+
+.status {
+  padding: 8px 12px;
+  border-radius: 5px;
+  font-size: $base-font;
+  margin-bottom: 10px;
+
+  &.loading {
+    background: $bg-light;
+    color: $text-color;
+  }
+
+  &.error {
+    background: #fdecea;
+    color: #c62828;
+    border: 1px solid #f5c6c6;
+  }
+}
+
+// ---------------- INFO ----------------
+
 .info {
   margin-top: $base-gap;
   display: flex;
@@ -88,6 +193,8 @@ header {
     }
   }
 }
+
+// ---------------- ABOUT ----------------
 
 .about {
   margin-top: 30px;
@@ -163,5 +270,9 @@ header {
     .line {
       display: none;
     }
+  }
+
+  .edit-form .form-row {
+    flex-direction: column;
   }
 }

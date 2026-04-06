@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Header, Profile } from './header/header';
+import { Header, } from './header/header';
 import { Resume, EducationItem, ExperienceItem } from './resume/resume';
 
 @Component({
@@ -9,7 +9,6 @@ import { Resume, EducationItem, ExperienceItem } from './resume/resume';
   styleUrl: './left-side.scss',
 })
 export class LeftSide {
-  @Input() profile!: Profile;
   @Input() education: EducationItem[] = [];
   @Input() experience: ExperienceItem[] = [];
 }
