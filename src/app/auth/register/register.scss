@@ -1,0 +1,178 @@
+@use "../../../styles/variables" as *;
+
+@mixin flex-center($justify: center) {
+  display: flex;
+  align-items: center;
+  justify-content: $justify;
+}
+
+@mixin box-style($bg, $pad-x, $pad-y) {
+  background: $bg;
+  padding: $pad-y $pad-x;
+  border-radius: 5px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box; // ← головний фікс
+}
+
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f4;
+  padding: 40px 16px;
+}
+
+.auth-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 480px;
+
+  h2 {
+    font-family: $font-family;
+    font-size: $base-font * 1.7;
+    font-weight: 700;
+    color: #000;
+    margin: 0 0 6px;
+
+    span {
+      color: $main-color;
+    }
+  }
+
+  .auth-subtitle {
+    font-size: $base-font - 1px;
+    color: lighten($text-color, 30%);
+    margin-bottom: 28px;
+  }
+}
+
+.form-section {
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  border-top: 3px solid $main-color;
+
+  .section-label {
+    font-family: $font-family;
+    font-size: $base-font - 2px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: $main-color;
+    margin-bottom: 16px;
+  }
+}
+
+.form-row {
+  display: flex;
+  gap: $base-gap;
+  margin-bottom: $base-gap - 4px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+  min-width: 0; // ← фікс для flex дітей щоб не розтягувались
+
+  label {
+    font-family: $font-family;
+    font-size: $base-font - 2px;
+    font-weight: 600;
+    color: $text-color;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .form-input {
+    width: 100%; // ← займає весь flex-контейнер
+    padding: 9px 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: $font-family;
+    font-size: $base-font;
+    color: $text-color;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+
+    &:focus {
+      border-color: $main-color;
+      background: #fff;
+    }
+
+    &.ng-invalid.ng-touched {
+      border-color: #c62828;
+    }
+  }
+
+  .field-error {
+    font-size: $base-font - 3px;
+    color: #c62828;
+    min-height: 16px;
+  }
+}
+
+.form-actions {
+  margin-top: 20px;
+}
+
+.btn-primary {
+  @include box-style($main-color, 16px, 10px);
+  @include flex-center;
+  width: 100%;
+  border: none;
+  color: #fff;
+  font-family: $font-family;
+  font-size: $base-font;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+
+  &:hover:not(:disabled) { opacity: 0.88; }
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+}
+
+.global-error {
+  @include box-style(#fdecea, 12px, 10px);
+  font-size: $base-font - 1px;
+  color: #c62828;
+  border: 1px solid #f5c6c6;
+  margin-bottom: 14px;
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: $base-font - 1px;
+  color: lighten($text-color, 30%);
+
+  a {
+    color: $main-color;
+    text-decoration: none;
+    font-weight: 600;
+
+    &:hover { text-decoration: underline; }
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

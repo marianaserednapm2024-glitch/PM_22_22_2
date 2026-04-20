@@ -2,27 +2,56 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import {ProfileName, ApiResponse} from '../model/cv.model';
+import {ProfileName, ApiResponse, CvData} from '../model/cv.model';
+import {AuthService} from '../auth/auth.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CvService {
-  private apiUrl = 'http://localhost:3000/api/name';
+  private api = 'http://localhost:3000/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private auth: AuthService) {}
 
-  // GET: отримати ім'я та прізвище
-  getName(): Observable<ProfileName> {
-    return this.http.get<ApiResponse<ProfileName>>(this.apiUrl).pipe(
+  getCv(): Observable<CvData> {
+    return this.http.get<ApiResponse<CvData>>(
+      `${this.api}/cv`,
+      { headers: this.auth.authHeaders() }
+    ).pipe(
       map(res => res.data),
       catchError(this.handleError)
     );
   }
 
-  // POST: зберегти ім'я та прізвище
+  updateCv(data: Partial<CvData>): Observable<CvData> {
+    return this.http.post<ApiResponse<CvData>>(
+      `${this.api}/cv`,
+      data,
+      { headers: this.auth.authHeaders() }
+    ).pipe(
+      map(res => res.data),
+      catchError(this.handleError)
+    );
+  }
+
+  // GET: отримати ім'я (legacy — зворотна сумісність)
+  getName(): Observable<ProfileName> {
+    return this.http.get<ApiResponse<ProfileName>>(
+      `${this.api}/name`,
+      { headers: this.auth.authHeaders() }
+    ).pipe(
+      map(res => res.data),
+      catchError(this.handleError)
+    );
+  }
+
+  // POST: зберегти ім'я (legacy — зворотна сумісність)
   saveName(data: ProfileName): Observable<ProfileName> {
-    return this.http.post<ApiResponse<ProfileName>>(this.apiUrl, data).pipe(
+    return this.http.post<ApiResponse<ProfileName>>(
+      `${this.api}/name`,
+      data,
+      { headers: this.auth.authHeaders() }
+    ).pipe(
       map(res => res.data),
       catchError(this.handleError)
     );
@@ -32,6 +61,8 @@ export class CvService {
     let message = 'Невідома помилка';
     if (error.status === 0) {
       message = '❌ Сервер недоступний. Запустіть: cd server && node server.js';
+    } else if (error.status === 401) {
+      message = '❌ Не авторизовано. Увійдіть в акаунт';
     } else if (error.status === 400) {
       message = `❌ Некоректні дані: ${error.error?.message || ''}`;
     } else if (error.status === 500) {

@@ -1,0 +1,22 @@
+<div class="container">
+  <div class="row">
+    <div class="col-7">
+      <app-left-side
+        [education]="education"
+        [experience]="experience">
+      </app-left-side>
+    </div>
+    <div class="col-5">
+      <app-right-side
+        [references]="references"
+        [profilePhoto]="profilePhoto"
+        [skills]="skills"
+        [hobbies]="hobbies"
+        [languages]="languages">
+      </app-right-side>
+      <button class="btn-logout" (click)="logout()">
+        <i class="fa fa-sign-out"></i> Вийти
+      </button>
+    </div>
+  </div>
+</div>
